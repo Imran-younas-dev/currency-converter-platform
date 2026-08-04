@@ -5,6 +5,8 @@
   --app-muted: #6b7280;
   --app-border: #e5e7eb;
   --app-accent: #0d6efd;
+  --converter-max-width: 960px;
+  --control-height: 2.75rem;
 }
 
 *,
@@ -42,6 +44,7 @@ a {
 
 .app-main {
   flex: 1;
+  overflow-x: hidden;
 }
 
 .app-header,
@@ -53,3 +56,69 @@ a {
 .app-muted {
   color: var(--app-muted);
 }
+
+.converter-page {
+  max-width: var(--converter-max-width);
+}
+
+.card {
+  background-color: var(--app-surface);
+}
+
+.converter-form .form-label {
+  margin-bottom: 0.375rem;
+  font-weight: 500;
+}
+
+.converter-form .form-control,
+.converter-form .form-select {
+  min-height: var(--control-height);
+}
+
+.convert-btn {
+  min-height: var(--control-height);
+  min-width: 9rem;
+}
+
+.history-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.history-table .history-col-amount {
+  width: 12%;
+}
+
+.history-table .history-col-currency {
+  width: 10%;
+}
+
+.history-table .history-col-rate,
+.history-table .history-col-converted {
+  width: 14%;
+}
+
+.history-table .history-col-date {
+  width: 14%;
+}
+
+.history-table .history-col-time {
+  width: 16%;
+}
+
+.history-table > :not(caption) > * > * {
+  background-color: transparent;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  vertical-align: middle;
+}
+
+.history-table thead th {
+  font-weight: 600;
+  color: var(--app-muted);
+  border-bottom-width: 1px;
+}
+
