@@ -12,10 +12,9 @@ async function bootstrap() {
   const logger = new Logger('Bootstrap');
 
   const port = configService.getOrThrow<AppConfig['port']>('port');
-  const corsOrigins = configService.getOrThrow<AppConfig['corsOrigins']>('corsOrigins');
 
   app.enableCors({
-    origin: corsOrigins,
+    origin: ['http://localhost:3000', 'https://currency-converter-platform.vercel.app'],
     credentials: true,
   });
 
