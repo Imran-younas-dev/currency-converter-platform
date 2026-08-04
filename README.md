@@ -180,10 +180,12 @@ Secrets must never be committed. Only `.env.example` / `.env.local.example` file
 
 ## Current API surface
 
-| Method | Path | Status |
+| Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/health` | Available |
-| — | `/currency/*` | Scaffolded module only |
+| `GET` | `/health` | Service health check |
+| `GET` | `/currency/currencies` | Supported currencies |
+| `GET` | `/currency/convert` | Latest-rate conversion (`baseCurrency`, `targetCurrency`, `amount`) |
+| `GET` | `/currency/historical` | Historical-rate conversion (`baseCurrency`, `targetCurrency`, `amount`, `date`) |
 
 ---
 

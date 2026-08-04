@@ -1,6 +1,2 @@
-/**
- * Request DTOs for currency endpoints will be defined here
- * when conversion features are implemented.
- */
-
-export {};
+export { ConvertCurrencyDto } from './convert-currency.dto';
+export { HistoricalConvertCurrencyDto } from './historical-convert-currency.dto';
