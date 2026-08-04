@@ -1,279 +1,198 @@
 # Currency Converter Platform
 
-A full-stack currency converter application built with **Next.js** and **NestJS** that allows users to convert currencies using real-time exchange rates from the Free Currency API.
+Full-stack currency converter platform maintained as two independent applications in one repository:
 
-The application stores conversion history locally, provides a responsive mobile-first user interface, and securely accesses the external API through a backend service.
+- **frontend** — Next.js (App Router) + React + TypeScript + Bootstrap
+- **backend** — NestJS + TypeScript + ConfigModule
 
----
-
-## ✨ Features
-
-### Core Features
-
-- Convert between all supported currencies
-- Dynamic currency list from the API
-- Secure backend integration using NestJS
-- Persistent conversion history
-- Display conversion date and time
-- Responsive mobile-first design
-- Loading indicators during API requests
-- Error handling for failed requests
-- Functional React components
-- React Hooks
-
-### Bonus Feature
-
-- Historical exchange rate conversion
-- Convert currencies using a selected historical date
+This repository currently provides production-ready architecture scaffolding. Currency conversion business logic will be implemented in a later iteration.
 
 ---
 
-## 🏗 Tech Stack
+## Architecture
 
-### Frontend
+```
+Browser (Next.js)
+    │
+    │  HTTP (NEXT_PUBLIC_API_URL)
+    ▼
+NestJS API
+    │
+    │  (future) Free Currency API
+    ▼
+External exchange-rate provider
+```
 
-- Next.js
-- React
-- TypeScript
-- Bootstrap
+Responsibilities are intentionally separated:
 
-### Backend
-
-- NestJS
-- TypeScript
-- Axios
-- ConfigModule
-
-### External API
-
-- Free Currency API
+| Layer | Responsibility |
+| --- | --- |
+| Frontend | UI, client-side state, API service layer |
+| Backend | HTTP API, configuration, validation, external API access |
+| Environment config | Secrets and environment-specific values |
 
 ---
 
-## 📁 Project Structure
+## Repository structure
 
 ```
 currency-converter-platform/
-│
 ├── frontend/
-│   ├── components/
-│   ├── hooks/
-│   ├── services/
-│   ├── utils/
-│   ├── types/
-│   ├── styles/
-│   └── pages/
-│
+│   ├── app/                 # Next.js App Router entrypoints
+│   ├── components/          # Reusable UI components
+│   ├── constants/           # Shared constants and env-backed values
+│   ├── hooks/               # Shared React hooks
+│   ├── lib/                 # Shared library helpers
+│   ├── services/            # API service layer
+│   ├── styles/              # Global styles
+│   ├── types/               # Shared TypeScript types
+│   ├── utils/               # Pure helpers (errors, formatting, etc.)
+│   └── .env.local.example
 ├── backend/
 │   ├── src/
-│   │   ├── currency/
-│   │   ├── common/
-│   │   ├── config/
-│   │   └── app.module.ts
+│   │   ├── common/          # Filters, interfaces, shared utilities
+│   │   ├── config/          # ConfigModule loaders and env validation
+│   │   ├── modules/
+│   │   │   ├── currency/    # Currency module scaffolding
+│   │   │   └── health/      # Health check module
+│   │   ├── app.module.ts
+│   │   └── main.ts
 │   └── .env.example
-│
+├── package.json             # Root orchestration scripts
 └── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## Prerequisites
 
-### Clone Repository
-
-```bash
-git clone https://github.com/<your-username>/currency-converter-platform.git
-
-cd currency-converter-platform
-```
+- Node.js 20+ recommended
+- npm 10+
 
 ---
 
-## Backend Setup
+## Setup
+
+### 1. Install dependencies
+
+From the repository root:
 
 ```bash
-cd backend
+npm run install:all
+```
 
+Or install each package independently:
+
+```bash
 npm install
+npm install --prefix frontend
+npm install --prefix backend
 ```
 
-Create a `.env` file.
+### 2. Configure environment variables
 
-```env
-PORT=3001
-
-FREE_CURRENCY_API_KEY=YOUR_API_KEY
-
-FREE_CURRENCY_API_URL=https://api.freecurrencyapi.com/v1
-```
-
-Run backend
+**Backend**
 
 ```bash
-npm run start:dev
+cp backend/.env.example backend/.env
 ```
 
----
-
-## Frontend Setup
+**Frontend**
 
 ```bash
-cd frontend
-
-npm install
+cp frontend/.env.local.example frontend/.env.local
 ```
 
-Create `.env.local`
+### 3. Run the applications
 
-```env
-NEXT_PUBLIC_API_URL=http://localhost:3001
-```
-
-Run frontend
+Run both apps together:
 
 ```bash
 npm run dev
 ```
 
----
+Or run them separately:
 
-## 📌 API Endpoints
-
-### Get Supported Currencies
-
-```
-GET /currency/currencies
+```bash
+npm run backend
+npm run frontend
 ```
 
-### Convert Currency
+Default local URLs:
 
-```
-GET /currency/convert
-```
-
-Query Parameters
-
-```
-baseCurrency
-targetCurrency
-amount
-```
+- Frontend: http://localhost:3000
+- Backend: http://localhost:5000
+- Health check: http://localhost:5000/health
 
 ---
 
-### Historical Conversion
+## Environment variables
 
-```
-GET /currency/historical
-```
+### Frontend (`frontend/.env.local`)
 
-Query Parameters
+| Variable | Description | Example |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | NestJS API base URL | `http://localhost:5000` |
 
-```
-baseCurrency
-targetCurrency
-amount
-date
-```
+### Backend (`backend/.env`)
 
----
+| Variable | Description | Example |
+| --- | --- | --- |
+| `PORT` | API port | `5000` |
+| `NODE_ENV` | Runtime environment | `development` |
+| `CORS_ORIGINS` | Allowed CORS origins (comma-separated) | `http://localhost:3000` |
+| `FREE_CURRENCY_API_KEY` | External provider API key | `your_api_key_here` |
+| `FREE_CURRENCY_API_URL` | External provider base URL | `https://api.freecurrencyapi.com/v1` |
 
-## 📱 Responsive Design
-
-The application follows a mobile-first approach and is optimized for:
-
-- Mobile
-- Tablet
-- Desktop
+Secrets must never be committed. Only `.env.example` / `.env.local.example` files are tracked.
 
 ---
 
-## 💾 Conversion History
+## Available scripts (root)
 
-Each successful conversion stores:
-
-- Amount
-- Base Currency
-- Target Currency
-- Exchange Rate
-- Converted Amount
-- Date
-- Time
-
-The history persists after page refresh using browser storage.
-
----
-
-## ⚙️ Engineering Practices
-
-- Functional Components
-- React Hooks
-- Separation of Concerns
-- Reusable Components
-- API Service Layer
-- Custom Hooks
-- Environment Variables
-- Type Safety
-- Clean Folder Structure
-- Responsive Design
-- Error Handling
-- Loading States
+| Script | Description |
+| --- | --- |
+| `npm run install:all` | Install root, frontend, and backend dependencies |
+| `npm run dev` | Run backend and frontend concurrently |
+| `npm run frontend` | Start Next.js in development mode |
+| `npm run backend` | Start NestJS in watch mode |
+| `npm run build` | Build both applications |
+| `npm run build:frontend` | Build the frontend only |
+| `npm run build:backend` | Build the backend only |
+| `npm run lint` | Lint both applications |
+| `npm run format` | Format the repository with Prettier |
+| `npm run format:check` | Check Prettier formatting |
 
 ---
 
-## 🔒 Security
+## Engineering standards
 
-- API key stored securely on the backend
-- Frontend communicates only with the NestJS backend
-- Environment variables used for sensitive configuration
-
----
-
-## 📦 Future Improvements
-
-- Server-side persistence
-- Authentication
-- Favorite currencies
-- Currency charts
-- Conversion analytics
-- Offline support
-- Dark mode
-- Internationalization (i18n)
+- Separation of concerns between UI, API, config, and shared utilities
+- Feature modules on the backend (`health`, `currency`)
+- Empty API service layer on the frontend ready for endpoint methods
+- Global NestJS validation pipe and HTTP exception filter
+- Strict TypeScript settings where practical
+- ESLint + Prettier for consistent formatting
+- Path aliases on the frontend (`@/...`)
+- Bootstrap for global layout styling
 
 ---
 
-## 🌐 Deployment
+## Current API surface
 
-### Frontend
-
-Deployed on:
-
-```
-(Add deployment URL)
-```
-
-### Backend
-
-Deployed on:
-
-```
-(Add deployment URL)
-```
+| Method | Path | Status |
+| --- | --- | --- |
+| `GET` | `/health` | Available |
+| — | `/currency/*` | Scaffolded module only |
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Imran Younas**
 
-GitHub:
-
-```
-https://github.com/<your-username>
-```
-
 ---
 
-## 📄 License
+## License
 
-This project was created as part of a technical assessment and is intended for demonstration purposes.
+UNLICENSED — created for demonstration and assessment purposes.

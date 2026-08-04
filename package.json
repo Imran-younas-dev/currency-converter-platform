@@ -1,0 +1,25 @@
+{
+  "name": "currency-converter-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack currency converter platform with a Next.js frontend and NestJS backend.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend",
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run backend\" \"npm run frontend\"",
+    "frontend": "npm run dev --prefix frontend",
+    "backend": "npm run start:dev --prefix backend",
+    "build": "npm run build --prefix frontend && npm run build --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "build:backend": "npm run build --prefix backend",
+    "lint": "npm run lint --prefix frontend && npm run lint --prefix backend",
+    "lint:frontend": "npm run lint --prefix frontend",
+    "lint:backend": "npm run lint --prefix backend",
+    "format": "prettier --write \"frontend/**/*.{ts,tsx,js,mjs,css,json,md}\" \"backend/**/*.{ts,js,mjs,json,md}\" \"*.{json,md}\"",
+    "format:check": "prettier --check \"frontend/**/*.{ts,tsx,js,mjs,css,json,md}\" \"backend/**/*.{ts,js,mjs,json,md}\" \"*.{json,md}\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.4",
+    "prettier": "^3.6.2"
+  }
+}
