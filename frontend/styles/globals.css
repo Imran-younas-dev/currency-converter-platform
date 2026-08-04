@@ -86,39 +86,26 @@ a {
   border-collapse: collapse;
 }
 
-.history-table .history-col-amount {
-  width: 12%;
-}
-
-.history-table .history-col-currency {
-  width: 10%;
-}
-
-.history-table .history-col-rate,
-.history-table .history-col-converted {
-  width: 14%;
-}
-
-.history-table .history-col-date {
-  width: 14%;
-}
-
-.history-table .history-col-time {
-  width: 16%;
-}
-
-.history-table > :not(caption) > * > * {
-  background-color: transparent;
-  padding-top: 0.85rem;
-  padding-bottom: 0.85rem;
-  padding-left: 0.75rem;
-  padding-right: 0.75rem;
+.history-table thead th,
+.history-table tbody td {
+  text-align: center;
   vertical-align: middle;
+  padding: 0.9rem 0.5rem;
+  background-color: transparent;
+  word-break: break-word;
 }
 
 .history-table thead th {
   font-weight: 600;
   color: var(--app-muted);
-  border-bottom-width: 1px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.history-table tbody tr {
+  border-bottom: 1px solid var(--app-border);
+}
+
+.history-table tbody tr:last-child {
+  border-bottom: 0;
 }
 

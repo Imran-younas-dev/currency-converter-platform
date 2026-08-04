@@ -27,29 +27,14 @@ export function ConversionHistory({ items, onClear }: ConversionHistoryProps) {
           </div>
         ) : (
           <div className="table-responsive">
-            <table className="table history-table align-middle mb-0">
-              <colgroup>
-                <col className="history-col-amount" />
-                <col className="history-col-currency" />
-                <col className="history-col-currency" />
-                <col className="history-col-rate" />
-                <col className="history-col-converted" />
-                <col className="history-col-date" />
-                <col className="history-col-time" />
-              </colgroup>
+            <table className="table history-table table-borderless align-middle mb-0">
               <thead>
                 <tr>
-                  <th scope="col" className="text-end">
-                    Amount
-                  </th>
+                  <th scope="col">Amount</th>
                   <th scope="col">From</th>
                   <th scope="col">To</th>
-                  <th scope="col" className="text-end">
-                    Rate
-                  </th>
-                  <th scope="col" className="text-end">
-                    Converted
-                  </th>
+                  <th scope="col">Rate</th>
+                  <th scope="col">Converted</th>
                   <th scope="col">Date</th>
                   <th scope="col">Time</th>
                 </tr>
@@ -57,11 +42,11 @@ export function ConversionHistory({ items, onClear }: ConversionHistoryProps) {
               <tbody>
                 {items.map((item) => (
                   <tr key={item.id}>
-                    <td className="text-end">{formatAmount(item.amount)}</td>
+                    <td>{formatAmount(item.amount)}</td>
                     <td>{item.fromCurrency}</td>
                     <td>{item.toCurrency}</td>
-                    <td className="text-end">{formatExchangeRate(item.exchangeRate)}</td>
-                    <td className="text-end">{formatAmount(item.convertedAmount)}</td>
+                    <td>{formatExchangeRate(item.exchangeRate)}</td>
+                    <td>{formatAmount(item.convertedAmount)}</td>
                     <td>{item.date}</td>
                     <td>{item.time}</td>
                   </tr>
